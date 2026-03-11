@@ -1,0 +1,478 @@
+CREATE DATABASE HospitalDB;
+GO
+USE HospitalDB;
+GO
+
+CREATE SCHEMA Medical;
+GO
+CREATE SCHEMA Administration;
+GO
+CREATE SCHEMA Billing;
+GO
+
+CREATE TABLE Medical.Patients (
+PatientID	INT,
+Name		VARCHAR(100),
+Diagnosis   VARCHAR(255),
+DoctorNotes  TEXT);
+
+CREATE TABLE Medical.Doctors (
+DoctorID	   INT,
+Name		   VARCHAR(100),
+Specialization VARCHAR(100));
+
+
+CREATE TABLE Administration.Staff (
+StaffID	INT,
+Name	VARCHAR(100),
+Role	VARCHAR(50),
+Salary	DECIMAL(10,2));
+
+CREATE TABLE Billing.Invoices (
+InvoiceID	INT,
+PatientID	INT,
+Amount		DECIMAL(10,2),
+Paid		BIT);
+
+CREATE TABLE Billing.Insurance (
+PolicyID	INT,
+PatientID	INT,
+Provider	VARCHAR(100));
+
+
+CREATE USER Dr_House WITHOUT LOGIN;
+CREATE USER Nurse_Ratchet WITHOUT LOGIN;
+CREATE USER Admin_Perry WITHOUT LOGIN;
+CREATE USER Billing_Gus WITHOUT LOGIN;
+CREATE USER Auditor_Freeman WITHOUT LOGIN;
+
+
+CREATE ROLE Doctors;
+CREATE ROLE Nurses;
+CREATE ROLE AdminStaff;
+CREATE ROLE BillingDept;
+CREATE ROLE Auditors;
+
+
+
+EXEC sp_addrolemember 'Doctors', 'Dr_House';
+EXEC sp_addrolemember 'Nurses', 'Nurse_Ratchet';
+EXEC sp_addrolemember 'AdminStaff', 'Admin_Perry';
+EXEC sp_addrolemember 'BillingDept', 'Billing_Gus';
+EXEC sp_addrolemember 'Auditors', 'Auditor_Freeman';
+
+
+INSERT INTO Medical.Patients VALUES
+(1,'Patient 1','Flu','Rest and hydration'),
+(2,'Patient 2','Cold','Vitamin C'),
+(3,'Patient 3','Asthma','Use inhaler'),
+(4,'Patient 4','Fracture','Apply cast'),
+(5,'Patient 5','Migraine','Pain reliever'),
+(6,'Patient 6','Diabetes','Monitor sugar'),
+(7,'Patient 7','Allergy','Antihistamine'),
+(8,'Patient 8','Hypertension','Check BP daily'),
+(9,'Patient 9','Fever','Paracetamol'),
+(10,'Patient 10','Infection','Antibiotics'),
+(11,'Patient 11','Back Pain','Physical therapy'),
+(12,'Patient 12','Anxiety','Counseling'),
+(13,'Patient 13','Depression','Medication'),
+(14,'Patient 14','Sprain','Rest'),
+(15,'Patient 15','Burn','Ointment'),
+(16,'Patient 16','Arthritis','Pain management'),
+(17,'Patient 17','Flu','Rest'),
+(18,'Patient 18','Cold','Medication'),
+(19,'Patient 19','Headache','Pain reliever'),
+(20,'Patient 20','Ulcer','Medication'),
+(21,'Patient 21','Fracture','Cast'),
+(22,'Patient 22','Allergy','Antihistamine'),
+(23,'Patient 23','Hypertension','Monitor BP'),
+(24,'Patient 24','Fever','Paracetamol'),
+(25,'Patient 25','Asthma','Inhaler'),
+(26,'Patient 26','Diabetes','Diet control'),
+(27,'Patient 27','Migraine','Medication'),
+(28,'Patient 28','Infection','Antibiotics'),
+(29,'Patient 29','Burn','Treatment'),
+(30,'Patient 30','Back Pain','Therapy'),
+(31,'Patient 31','Cold','Medication'),
+(32,'Patient 32','Flu','Rest'),
+(33,'Patient 33','Arthritis','Pain relief'),
+(34,'Patient 34','Anxiety','Therapy'),
+(35,'Patient 35','Depression','Medication'),
+(36,'Patient 36','Sprain','Rest'),
+(37,'Patient 37','Burn','Ointment'),
+(38,'Patient 38','Headache','Pain reliever'),
+(39,'Patient 39','Ulcer','Medication'),
+(40,'Patient 40','Fracture','Cast'),
+(41,'Patient 41','Asthma','Inhaler'),
+(42,'Patient 42','Hypertension','Check BP'),
+(43,'Patient 43','Fever','Paracetamol'),
+(44,'Patient 44','Allergy','Antihistamine'),
+(45,'Patient 45','Infection','Antibiotics'),
+(46,'Patient 46','Back Pain','Therapy'),
+(47,'Patient 47','Flu','Rest'),
+(48,'Patient 48','Cold','Medication'),
+(49,'Patient 49','Migraine','Pain reliever'),
+(50,'Patient 50','Diabetes','Monitor sugar');
+
+
+INSERT INTO Medical.Doctors VALUES
+(1,'Doctor 1','Cardiology'),
+(2,'Doctor 2','Neurology'),
+(3,'Doctor 3','Pediatrics'),
+(4,'Doctor 4','Orthopedics'),
+(5,'Doctor 5','Dermatology'),
+(6,'Doctor 6','Oncology'),
+(7,'Doctor 7','Radiology'),
+(8,'Doctor 8','Psychiatry'),
+(9,'Doctor 9','Surgery'),
+(10,'Doctor 10','General Medicine'),
+(11,'Doctor 11','Cardiology'),
+(12,'Doctor 12','Neurology'),
+(13,'Doctor 13','Pediatrics'),
+(14,'Doctor 14','Orthopedics'),
+(15,'Doctor 15','Dermatology'),
+(16,'Doctor 16','Oncology'),
+(17,'Doctor 17','Radiology'),
+(18,'Doctor 18','Psychiatry'),
+(19,'Doctor 19','Surgery'),
+(20,'Doctor 20','General Medicine'),
+(21,'Doctor 21','Cardiology'),
+(22,'Doctor 22','Neurology'),
+(23,'Doctor 23','Pediatrics'),
+(24,'Doctor 24','Orthopedics'),
+(25,'Doctor 25','Dermatology'),
+(26,'Doctor 26','Oncology'),
+(27,'Doctor 27','Radiology'),
+(28,'Doctor 28','Psychiatry'),
+(29,'Doctor 29','Surgery'),
+(30,'Doctor 30','General Medicine'),
+(31,'Doctor 31','Cardiology'),
+(32,'Doctor 32','Neurology'),
+(33,'Doctor 33','Pediatrics'),
+(34,'Doctor 34','Orthopedics'),
+(35,'Doctor 35','Dermatology'),
+(36,'Doctor 36','Oncology'),
+(37,'Doctor 37','Radiology'),
+(38,'Doctor 38','Psychiatry'),
+(39,'Doctor 39','Surgery'),
+(40,'Doctor 40','General Medicine'),
+(41,'Doctor 41','Cardiology'),
+(42,'Doctor 42','Neurology'),
+(43,'Doctor 43','Pediatrics'),
+(44,'Doctor 44','Orthopedics'),
+(45,'Doctor 45','Dermatology'),
+(46,'Doctor 46','Oncology'),
+(47,'Doctor 47','Radiology'),
+(48,'Doctor 48','Psychiatry'),
+(49,'Doctor 49','Surgery'),
+(50,'Doctor 50','General Medicine');
+
+INSERT INTO Administration.Staff VALUES
+(1,'Staff 1','HR',35000),
+(2,'Staff 2','Manager',55000),
+(3,'Staff 3','Clerk',25000),
+(4,'Staff 4','IT',45000),
+(5,'Staff 5','Finance',50000),
+(6,'Staff 6','HR',36000),
+(7,'Staff 7','Manager',56000),
+(8,'Staff 8','Clerk',26000),
+(9,'Staff 9','IT',46000),
+(10,'Staff 10','Finance',51000),
+(11,'Staff 11','HR',37000),
+(12,'Staff 12','Manager',57000),
+(13,'Staff 13','Clerk',27000),
+(14,'Staff 14','IT',47000),
+(15,'Staff 15','Finance',52000),
+(16,'Staff 16','HR',38000),
+(17,'Staff 17','Manager',58000),
+(18,'Staff 18','Clerk',28000),
+(19,'Staff 19','IT',48000),
+(20,'Staff 20','Finance',53000),
+(21,'Staff 21','HR',39000),
+(22,'Staff 22','Manager',59000),
+(23,'Staff 23','Clerk',29000),
+(24,'Staff 24','IT',49000),
+(25,'Staff 25','Finance',54000),
+(26,'Staff 26','HR',40000),
+(27,'Staff 27','Manager',60000),
+(28,'Staff 28','Clerk',30000),
+(29,'Staff 29','IT',50000),
+(30,'Staff 30','Finance',55000),
+(31,'Staff 31','HR',41000),
+(32,'Staff 32','Manager',61000),
+(33,'Staff 33','Clerk',31000),
+(34,'Staff 34','IT',51000),
+(35,'Staff 35','Finance',56000),
+(36,'Staff 36','HR',42000),
+(37,'Staff 37','Manager',62000),
+(38,'Staff 38','Clerk',32000),
+(39,'Staff 39','IT',52000),
+(40,'Staff 40','Finance',57000),
+(41,'Staff 41','HR',43000),
+(42,'Staff 42','Manager',63000),
+(43,'Staff 43','Clerk',33000),
+(44,'Staff 44','IT',53000),
+(45,'Staff 45','Finance',58000),
+(46,'Staff 46','HR',44000),
+(47,'Staff 47','Manager',64000),
+(48,'Staff 48','Clerk',34000),
+(49,'Staff 49','IT',54000),
+(50,'Staff 50','Finance',59000);
+
+
+INSERT INTO Billing.Invoices VALUES
+(1,1,1500,0),
+(2,2,2000,1),
+(3,3,1750,0),
+(4,4,2200,1),
+(5,5,1800,0),
+(6,6,2500,1),
+(7,7,2100,0),
+(8,8,1600,1),
+(9,9,3000,0),
+(10,10,1200,1),
+(11,11,1900,0),
+(12,12,2300,1),
+(13,13,1700,0),
+(14,14,2600,1),
+(15,15,2800,0),
+(16,16,2400,1),
+(17,17,2000,0),
+(18,18,3100,1),
+(19,19,1500,0),
+(20,20,2700,1),
+(21,21,1800,0),
+(22,22,2200,1),
+(23,23,1950,0),
+(24,24,2050,1),
+(25,25,2900,0),
+(26,26,3200,1),
+(27,27,2100,0),
+(28,28,1700,1),
+(29,29,2600,0),
+(30,30,3000,1),
+(31,31,2300,0),
+(32,32,2400,1),
+(33,33,1900,0),
+(34,34,2800,1),
+(35,35,2100,0),
+(36,36,2200,1),
+(37,37,2500,0),
+(38,38,2600,1),
+(39,39,2700,0),
+(40,40,3000,1),
+(41,41,1800,0),
+(42,42,2000,1),
+(43,43,2200,0),
+(44,44,2400,1),
+(45,45,2600,0),
+(46,46,2800,1),
+(47,47,3000,0),
+(48,48,3200,1),
+(49,49,3400,0),
+(50,50,3600,1);
+
+INSERT INTO Billing.Insurance VALUES
+(1,1,'PhilHealth'),
+(2,2,'Blue Cross'),
+(3,3,'Aetna'),
+(4,4,'Cigna'),
+(5,5,'UnitedHealth'),
+(6,6,'PhilHealth'),
+(7,7,'Blue Cross'),
+(8,8,'Aetna'),
+(9,9,'Cigna'),
+(10,10,'UnitedHealth'),
+(11,11,'PhilHealth'),
+(12,12,'Blue Cross'),
+(13,13,'Aetna'),
+(14,14,'Cigna'),
+(15,15,'UnitedHealth'),
+(16,16,'PhilHealth'),
+(17,17,'Blue Cross'),
+(18,18,'Aetna'),
+(19,19,'Cigna'),
+(20,20,'UnitedHealth'),
+(21,21,'PhilHealth'),
+(22,22,'Blue Cross'),
+(23,23,'Aetna'),
+(24,24,'Cigna'),
+(25,25,'UnitedHealth'),
+(26,26,'PhilHealth'),
+(27,27,'Blue Cross'),
+(28,28,'Aetna'),
+(29,29,'Cigna'),
+(30,30,'UnitedHealth'),
+(31,31,'PhilHealth'),
+(32,32,'Blue Cross'),
+(33,33,'Aetna'),
+(34,34,'Cigna'),
+(35,35,'UnitedHealth'),
+(36,36,'PhilHealth'),
+(37,37,'Blue Cross'),
+(38,38,'Aetna'),
+(39,39,'Cigna'),
+(40,40,'UnitedHealth'),
+(41,41,'PhilHealth'),
+(42,42,'Blue Cross'),
+(43,43,'Aetna'),
+(44,44,'Cigna'),
+(45,45,'UnitedHealth'),
+(46,46,'PhilHealth'),
+(47,47,'Blue Cross'),
+(48,48,'Aetna'),
+(49,49,'Cigna'),
+(50,50,'UnitedHealth');
+
+
+
+-- Doctors can read and update patient records
+GRANT SELECT, UPDATE ON Medical.Patients TO Doctors;
+
+-- Doctors can view doctor information
+GRANT SELECT ON Medical.Doctors TO Doctors;
+
+-- Prevent access to Administration
+DENY SELECT ON Administration.Staff TO Doctors;
+
+-- Prevent access to Billing
+DENY SELECT ON SCHEMA::Billing TO Doctors;
+
+
+
+-- Nurses can read patient records only
+GRANT SELECT ON Medical.Patients TO Nurses;
+
+-- Nurses can view doctors
+GRANT SELECT ON Medical.Doctors TO Nurses;
+
+-- Prevent modification of patient records
+DENY UPDATE ON Medical.Patients TO Nurses;
+
+-- Prevent access to Administration
+DENY SELECT ON SCHEMA::Administration TO Nurses;
+
+-- Prevent access to Billing
+DENY SELECT ON SCHEMA::Billing TO Nurses;
+
+
+
+-- Full control of staff table
+GRANT SELECT, INSERT, UPDATE ON Administration.Staff TO AdminStaff;
+
+-- Block medical data
+DENY SELECT ON SCHEMA::Medical TO AdminStaff;
+
+-- Block billing
+DENY SELECT ON SCHEMA::Billing TO AdminStaff;
+
+
+
+
+CREATE VIEW Billing.PatientView
+AS
+SELECT PatientID, Name
+FROM Medical.Patients;
+
+-- Billing department full access to billing schema
+GRANT SELECT, INSERT, UPDATE, DELETE ON SCHEMA::Billing TO BillingDept;
+
+-- Allow billing department to read patient names view
+GRANT SELECT ON Billing.PatientView TO BillingDept;
+
+-- Prevent them from seeing medical data
+DENY SELECT ON Medical.Patients TO BillingDept;
+DENY SELECT ON Medical.Doctors TO BillingDept;0
+
+
+
+
+-- Read-only access to all schemas
+GRANT SELECT ON SCHEMA::Medical TO Auditors;
+GRANT SELECT ON SCHEMA::Administration TO Auditors;
+GRANT SELECT ON SCHEMA::Billing TO Auditors;
+
+-- Prevent modification
+DENY INSERT, UPDATE, DELETE ON SCHEMA::Medical TO Auditors;
+DENY INSERT, UPDATE, DELETE ON SCHEMA::Administration TO Auditors;
+DENY INSERT, UPDATE, DELETE ON SCHEMA::Billing TO Auditors;
+
+
+
+
+
+
+EXECUTE AS USER = 'Dr_House';
+
+SELECT * FROM Medical.Patients;
+SELECT * FROM Medical.Doctors;
+
+UPDATE Medical.Patients
+SET Diagnosis = 'Severe Flu'
+WHERE PatientID = 1;
+
+SELECT * FROM Administration.Staff;  -- should FAIL
+SELECT * FROM Billing.Invoices;      -- should FAIL
+
+REVERT;
+
+
+EXECUTE AS USER = 'Nurse_Ratchet';
+
+SELECT * FROM Medical.Patients;
+SELECT * FROM Medical.Doctors;
+
+UPDATE Medical.Patients
+SET Diagnosis = 'Cancer'
+WHERE PatientID = 1;   -- should FAIL
+
+SELECT * FROM Administration.Staff;  -- FAIL
+SELECT * FROM Billing.Invoices;      -- FAIL
+
+REVERT;
+
+
+EXECUTE AS USER = 'Admin_Perry';
+
+SELECT * FROM Administration.Staff;
+
+
+UPDATE Administration.Staff
+SET Salary = 90000
+WHERE StaffID = 3;
+
+SELECT * FROM Medical.Patients;  -- FAIL
+SELECT * FROM Billing.Invoices;  -- FAIL
+
+REVERT;
+
+
+
+EXECUTE AS USER = 'Billing_Gus';
+
+SELECT * FROM Billing.Invoices;
+SELECT * FROM Billing.Insurance;
+
+SELECT * FROM Billing.PatientView;
+
+SELECT * FROM Medical.Patients; -- FAIL
+
+REVERT;
+
+
+EXECUTE AS USER = 'Auditor_Freeman';
+
+SELECT * FROM Medical.Patients;
+SELECT * FROM Administration.Staff;
+SELECT * FROM Billing.Invoices;
+
+UPDATE Medical.Patients
+SET Diagnosis = 'Test'
+WHERE PatientID = 1;  -- FAIL
+
+REVERT;
+
+
+
+
+
